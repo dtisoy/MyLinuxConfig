@@ -1,65 +1,85 @@
-# Vim customization, terminal theme and bash aliases
+# MyLinuxConfig
 
-## Usage
+A personal Vim, Bash, and Linux desktop configuration.
 
-*make sure you have installed git curl and vim*
- `sudo apt install vim git curl`
- 
- **The next commands will set up the vim editor and install a terminal theme:**
- ```
+## Setup
+
+Install the required tools:
+
+```bash
+sudo apt update
+sudo apt install vim git curl
+```
+
+Clone the repository and run the setup script:
+
+```bash
 cd ~
 git clone https://github.com/dtisoy/MyLinuxConfig.git
-cd MylinuxConfig
+cd MyLinuxConfig
 chmod +x setup.sh
 ./setup.sh
 ```
-Once installation finished, enter the command: `. ~/.profile`
 
-after that, enter vim and install the plugins with `:PlugInstall`
+`setup.sh` expects the repository to be at `~/MyLinuxConfig`. It creates Vim directories, installs vim-plug, links the Vim configuration, and configures an Oh My Posh theme.
 
-## Terminal Configuration
+> Back up existing Vim or Bash configuration before running the script. It may replace `~/.vimrc` with a symbolic link and append theme initialization to `~/.bashrc`.
 
-### Bash Theme:
-[Oh-my-posh](https://ohmyposh.dev/docs/installation/customize) robbyrussell theme
+After setup:
 
-### bash_aliases:
-|alias|description  |
-|--|--|
-|ggl|git print nice log graph
-|gpo|git push origin|
-|gcm| git commit -m|
-|gc| git commit|
-|gs|git status|
-|gm|git merge|
-|gwt|git worktree|
-|pserver|python server|
-|pfr|python: add a requirements.txt|
+```bash
+exec bash
+vim
+```
 
-### apps
-- dock: plank
-- launcher: Ulauncher
+Then run `:PlugInstall` inside Vim.
 
-## Windows manager shortcuts:
-(*this is just my configuration for linux lite and xubuntu*)
-*several of them had to be configured manually*
+## Configuration
 
-- alt+Backspace: Delete window
-- Super+Up: Maximize window
-- Shift+Alt+Page Down: lower window
-- Ctrl+Alt+Left: Move window to previus workspace
-- Ctrl+Alt+Right: Move window to next workspace
-- Super+Left: Tile window to the left
-- Super+Right: Tile window to the Right
-- Ctrl+Alt+Page Up: left workspace
-- Ctrl+Alt+Page Down: Right workspace
+- [`myVim/.vimrc`](myVim/.vimrc) — Vim options, Gruvbox colorscheme, and cursor behavior.
+- [`myVim/.vim/config_files/plugins.vim`](myVim/.vim/config_files/plugins.vim) — vim-plug plugins.
+- [`myVim/.vim/config_files/shortcuts.vim`](myVim/.vim/config_files/shortcuts.vim) — custom Vim shortcuts.
+- [`myBash/.bashrc`](myBash/.bashrc) — Bash prompt, history, and completion settings.
+- [`myBash/.bash_aliases`](myBash/.bash_aliases) — Git and Python aliases.
 
-Bonus: windows Manager Tweaks -> accessibility -> "hide title (and frame) of windows when maximazed" both are selected
+### Bash aliases
 
-## Set up SSH in github
-- Generate a new private SSH key and add it to the SSH agent
-[githubDocs: Generating a new SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
-- Add the public SSH KEY to your account on GitHub
-[gihubDocs: Adding a new SSHkwy to GitHub Account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
+| Alias | Purpose |
+|---|---|
+| `ggl` | Show a compact Git commit graph |
+| `gpo` | Push the current branch and set upstream |
+| `gcm` | Commit with a message |
+| `gc` | Commit changes |
+| `gs` | Show Git status |
+| `gm` | Merge a branch |
+| `gwt` | Manage Git worktrees |
+| `gplo` | Pull from origin |
+| `pserver` | Start a local Python HTTP server |
+| `pfr` | Write installed Python packages to `requirements.txt` |
 
-### References
-Vim Customization: [Vimrc Configuration Guide - FreeCodeCamp](https://www.freecodecamp.org/news/vimrc-configuration-guide-customize-your-vim-editor/)
+## Vim
+
+The space bar is the leader key.
+
+- `jj` — exit insert mode
+- `F6` — open a terminal pane
+- `Ctrl+s` — save from insert or visual mode
+- `Ctrl+n` — open NERDTree
+- `Ctrl+t` — toggle NERDTree
+- `Ctrl+f` — find the current file in NERDTree
+- `<Leader>w` — save
+- `<Leader>q` — quit
+- `<Leader>Q` — quit without saving
+
+## Desktop notes
+
+These shortcuts are specific to my Xubuntu/Linux Lite setup:
+
+| Shortcut | Action |
+|---|---|
+| `Alt+Backspace` | Delete window |
+| `Super+Up` | Maximize window |
+| `Shift+Alt+PageDown` | Lower window |
+| `Ctrl+Alt+Left` / `Right` | Move workspace |
+| `Super+Left` / `Right` | Tile window |
+| `Ctrl+Alt+PageUp` / `PageDown` | Move to left/right workspace |
